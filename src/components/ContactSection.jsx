@@ -1,25 +1,84 @@
 import { Github, Mail, MapPin, Phone, Send } from "lucide-react";
-import { cn } from "../lib/uils";
+import { cn } from "../lib/utils";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  CONTACT_EMAIL,
+  sendContactMessage,
+  validateContactForm,
+} from "@/lib/contact";
+
+const EMPTY_FORM = { name: "", email: "", message: "" };
 
 export const ContactSection = () => {
   const { toast } = useToast();
+  const [values, setValues] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const abortRef = useRef(null);
+  const honeypotRef = useRef(null);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // Don't call setState on an unmounted component if the user navigates away
+  // mid-request.
+  useEffect(() => () => abortRef.current?.abort(), []);
 
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setValues((current) => ({ ...current, [name]: value }));
+    // Clear a field's error as soon as the user starts correcting it.
+    setErrors((current) =>
+      current[name] ? { ...current, [name]: undefined } : current
+    );
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const honeypot = honeypotRef.current?.value ?? "";
+    setFormError(null);
+
+    const nextErrors = validateContactForm(values);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
     setIsSubmitting(true);
+    abortRef.current = new AbortController();
 
-    setTimeout(() => {
+    try {
+      await sendContactMessage(
+        { ...values, website: honeypot },
+        { signal: abortRef.current.signal }
+      );
+      setValues(EMPTY_FORM);
       toast({
         title: "Message sent!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      if (error.fieldErrors) setErrors(error.fieldErrors);
+      setFormError(error.message);
+      toast({
+        variant: "destructive",
+        title: "Message not sent",
+        description: error.message,
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
+
+  const fieldClass = (field) =>
+    cn(
+      "w-full px-4 py-3 rounded-md border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary",
+      errors[field] ? "border-destructive" : "border-input"
+    );
+
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
       <div className="container mx-auto max-w-5xl">
@@ -29,37 +88,32 @@ export const ContactSection = () => {
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
           Have a project in mind or want to collaborate? Feel free to reach out.
-          I'm always open to discussing new opportunities.
+          I&apos;m always open to discussing new opportunities.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-8">
-            <h3 className="text-2xl font-semibold mb-6">
-              {" "}
-              Contact Information
-            </h3>
+            <h3 className="text-2xl font-semibold mb-6">Contact Information</h3>
 
             <div className="space-y-6 justify-center">
               <div className="flex items-start space-x-4">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <Mail className="h-6 w-6 text-primary" />{" "}
+                  <Mail className="h-6 w-6 text-primary" />
                 </div>
                 <div>
-                 
                   <a
-                    href="mailto:ghaithjridi5@gmail.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
-                    ghaithjridi5@gmail.com
+                    {CONTACT_EMAIL}
                   </a>
                 </div>
               </div>
               <div className="flex items-start space-x-4">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <Phone className="h-6 w-6 text-primary" />{" "}
+                  <Phone className="h-6 w-6 text-primary" />
                 </div>
                 <div>
-                 
                   <a
                     href="tel:+21652132454"
                     className="text-muted-foreground hover:text-primary transition-colors"
@@ -70,13 +124,10 @@ export const ContactSection = () => {
               </div>
               <div className="flex items-start space-x-4">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />{" "}
+                  <MapPin className="h-6 w-6 text-primary" />
                 </div>
                 <div>
-                 
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Tunisia
-                  </a>
+                  <span className="text-muted-foreground">Tunisia</span>
                 </div>
               </div>
             </div>
@@ -100,23 +151,28 @@ export const ContactSection = () => {
           <div className="bg-card p-8 rounded-lg shadow-xs">
             <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
 
-            <form className="space-y-6" onSubmit={handleSubmit}>
+            <form className="space-y-6" onSubmit={handleSubmit} noValidate>
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {" "}
+                <label htmlFor="name" className="block text-sm font-medium mb-2">
                   Your Name
                 </label>
                 <input
                   type="text"
                   id="name"
                   name="name"
-                  required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
+                  value={values.name}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  className={fieldClass("name")}
                   placeholder="Ghaith jridi..."
                 />
+                {errors.name && (
+                  <p id="name-error" className="mt-2 text-sm text-destructive">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -124,17 +180,25 @@ export const ContactSection = () => {
                   htmlFor="email"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
                   Your Email
                 </label>
                 <input
                   type="email"
                   id="email"
                   name="email"
-                  required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
+                  value={values.email}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  className={fieldClass("email")}
                   placeholder="john@gmail.com"
                 />
+                {errors.email && (
+                  <p id="email-error" className="mt-2 text-sm text-destructive">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -142,23 +206,59 @@ export const ContactSection = () => {
                   htmlFor="message"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
                   Your Message
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none"
+                  rows={5}
+                  value={values.message}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                  className={cn(fieldClass("message"), "resize-none")}
                   placeholder="Hello, I'd like to talk about..."
                 />
+                {errors.message && (
+                  <p
+                    id="message-error"
+                    className="mt-2 text-sm text-destructive"
+                  >
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Honeypot — hidden from humans and screen readers, bots fill it in. */}
+              <input
+                type="text"
+                name="website"
+                ref={honeypotRef}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              <div aria-live="polite">
+                {formError && (
+                  <p className="text-sm text-destructive">
+                    {formError}{" "}
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+                      Email me directly
+                    </a>
+                    .
+                  </p>
+                )}
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
                 className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2"
+                  "cosmic-button w-full flex items-center justify-center gap-2",
+                  isSubmitting && "opacity-70 cursor-not-allowed"
                 )}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
