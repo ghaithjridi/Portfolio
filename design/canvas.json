@@ -1,0 +1,44 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "title": "Option A — Grouped panels",
+      "x": 0,
+      "y": 0,
+      "w": 1120,
+      "h": 760
+    },
+    {
+      "file": "Filtered.dc.html",
+      "title": "Option B — Filter + tile grid",
+      "x": 1220,
+      "y": 0,
+      "w": 1120,
+      "h": 720
+    }
+  ],
+  "annotations": [
+    {
+      "id": "note-recommendation",
+      "x": 0,
+      "y": -150,
+      "w": 420,
+      "text": "Option A — recommended.\n\nAll four categories visible at once, no clicking. A recruiter scanning for 20 seconds sees your whole stack immediately. Panel widths are weighted by how many skills each holds (Frontend 7, Backend 5, Databases 2, Tools 5), so the asymmetry reads as deliberate rather than accidental."
+    },
+    {
+      "id": "note-option-b",
+      "x": 1220,
+      "y": -150,
+      "w": 420,
+      "text": "Option B — keeps your current filter interaction, bigger icons.\n\nMore visually striking and the filters are genuinely clickable here. Tradeoff: a recruiter has to click to see Backend, and most never will. Better if you care more about the interaction than the scan."
+    },
+    {
+      "id": "note-tokens",
+      "x": 0,
+      "y": 830,
+      "w": 520,
+      "text": "Both use your real resolved tokens: bg hsl(222 47% 4%), card hsl(222 47% 8%), primary hsl(250 65% 65%), border hsl(217 33% 20%), rounded-lg radii, card-hover timing at 300ms.\n\nNote: bg-secondary / text-muted-foreground are NOT defined in your @theme block, so those Tailwind classes currently generate nothing on the live site. Colours here use the values you'd get once those tokens are defined."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

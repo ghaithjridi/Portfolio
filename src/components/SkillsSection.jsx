@@ -1,57 +1,37 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { SKILL_ICONS } from "./SkillIcons";
 
 const skills = [
   // Frontend
-  { name: "React", level: 90, category: "frontend" },
-  { name: "JavaScript", level: 90, category: "frontend" },
-  { name: "TypeScript", level: 80, category: "frontend" },
-  { name: "HTML5", level: 95, category: "frontend" },
-  { name: "CSS3", level: 90, category: "frontend" },
-  { name: "Vite", level: 80, category: "frontend" },
-  { name: "Bootstrap", level: 85, category: "frontend" },
+  { name: "React", category: "frontend" },
+  { name: "JavaScript", category: "frontend" },
+  { name: "TypeScript", category: "frontend" },
+  { name: "HTML5", category: "frontend" },
+  { name: "CSS3", category: "frontend" },
+  { name: "Vite", category: "frontend" },
+  { name: "Bootstrap", category: "frontend" },
 
   // Backend
-  { name: "NestJS", level: 85, category: "backend" },
-  { name: "Node.js", level: 85, category: "backend" },
-  { name: "Express", level: 80, category: "backend" },
-  { name: "Python", level: 80, category: "backend" },
-  { name: "Java", level: 75, category: "backend" },
-  { name: "REST APIs", level: 85, category: "backend" },
-  { name: "JWT Authentication", level: 85, category: "backend" },
+  { name: "NestJS", category: "backend" },
+  { name: "Node.js", category: "backend" },
+  { name: "Express", category: "backend" },
+  { name: "REST APIs", category: "backend" },
+  { name: "JWT Authentication", category: "backend" },
 
   // Databases
-  { name: "MongoDB", level: 85, category: "databases" },
-  { name: "MySQL", level: 80, category: "databases" },
+  { name: "MongoDB", category: "databases" },
+  { name: "MySQL", category: "databases" },
 
   // Tools
-  { name: "Git", level: 85, category: "tools" },
-  { name: "VS Code", level: 95, category: "tools" },
-  { name: "Trello", level: 80, category: "tools" },
-  { name: "Canva", level: 85, category: "tools" },
-  { name: "Iberis", level: 70, category: "tools" },
-
-  // Soft Skills
-  { name: "Time Management", level: 90, category: "soft skills" },
-  { name: "Adaptability", level: 95, category: "soft skills" },
-  { name: "Critical Thinking", level: 85, category: "soft skills" },
-  { name: "Attention to Detail", level: 90, category: "soft skills" },
-
-  // Languages
-  { name: "Arabic (Native)", level: 100, category: "languages" },
-  { name: "English (Professional)", level: 85, category: "languages" },
-  { name: "French (Professional)", level: 85, category: "languages" },
+  { name: "Git", category: "tools" },
+  { name: "VS Code", category: "tools" },
+  { name: "Trello", category: "tools" },
+  { name: "Canva", category: "tools" },
+  { name: "Iberis", category: "tools" },
 ];
 
-const categories = [
-  "all",
-  "frontend",
-  "backend",
-  "databases",
-  "tools",
-  "soft skills",
-  "languages",
-];
+const categories = ["all", "frontend", "backend", "databases", "tools"];
 
 export const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -59,53 +39,60 @@ export const SkillsSection = () => {
   const filteredSkills = skills.filter(
     (skill) => activeCategory === "all" || skill.category === activeCategory
   );
+
   return (
     <section id="skills" className="py-24 px-4 relative bg-secondary/30">
       <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          My <span className="text-primary"> Skills</span>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+          My <span className="text-primary">Skills</span>
         </h2>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category, key) => (
-            <button
-              key={key}
-              onClick={() => setActiveCategory(category)}
-              className={cn(
-                "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
-                activeCategory === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/70 text-foreground hover:bg-secondary"
-              )}
-            >
-              {category}
-            </button>
-          ))}
+        <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
+          The stack I build with day to day — from React interfaces through to
+          NestJS services and the databases behind them.
+        </p>
+
+        <div
+          role="tablist"
+          aria-label="Filter skills by category"
+          className="flex flex-wrap justify-center gap-3 mb-10"
+        >
+          {categories.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={cn(
+                  "px-5 py-2 rounded-full border text-sm font-medium capitalize transition-colors duration-300",
+                  isActive
+                    ? "bg-primary border-primary text-primary-foreground shadow-[0_0_14px_hsl(var(--primary)/0.35)]"
+                    : "bg-secondary/70 border-border text-foreground hover:border-primary/60"
+                )}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSkills.map((skill, key) => (
-            <div
-              key={key}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover"
-            >
-              <div className="text-left mb-4">
-                <h3 className="font-semibold text-lg"> {skill.name}</h3>
-              </div>
-              <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                <div
-                  className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                  style={{ width: skill.level + "%" }}
-                />
-              </div>
-
-              <div className="text-right mt-1">
-                <span className="text-sm text-muted-foreground">
-                  {skill.level}%
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {filteredSkills.map((skill) => {
+            const Icon = SKILL_ICONS[skill.name];
+            return (
+              <div
+                key={skill.name}
+                className="flex flex-col items-center justify-center gap-3 p-5 rounded-xl bg-card border border-border text-primary transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg"
+              >
+                {Icon && <Icon className="h-9 w-9" aria-hidden="true" />}
+                <span className="text-sm font-medium text-center text-foreground">
+                  {skill.name}
                 </span>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
