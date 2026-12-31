@@ -12,14 +12,14 @@ export const AboutSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold">
-              Passionate Web Developer & Tech Creator
+              Full Stack Developer for AI-Powered Products
             </h3>
 
             <p className="text-muted-foreground">
-              I'm a Full Stack Web Developer with hands-on experience building
-              scalable web applications using React, NestJS, Node.js, and
-              MongoDB. I enjoy designing REST APIs, secure authentication, and
-              clean modular architectures that are easy to maintain and scale.
+              I'm a Full Stack Developer at MartechLabs, where I deliver
+              features from database to interface on two products: an AI funnel
+              builder for e-commerce and an AI SEO platform. I work with React,
+              NestJS, TypeScript, Python, and MongoDB.
             </p>
 
             <p className="text-muted-foreground">
@@ -54,8 +54,8 @@ export const AboutSection = () => {
                 <div className="text-left">
                   <h4 className="font-semibold text-lg"> Full Stack Development</h4>
                   <p className="text-muted-foreground">
-                    Building responsive web apps end-to-end with React, NestJS,
-                    Node.js, and MongoDB.
+                    Building responsive web apps end-to-end with React,
+                    TypeScript, NestJS, and MongoDB.
                   </p>
                 </div>
               </div>
@@ -66,10 +66,10 @@ export const AboutSection = () => {
                   <User className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-semibold text-lg">Backend & APIs</h4>
+                  <h4 className="font-semibold text-lg">AI & API Integration</h4>
                   <p className="text-muted-foreground">
-                    Designing secure REST APIs with JWT authentication and clean
-                    modular architecture.
+                    Connecting products to Claude, OpenAI, and third-party APIs,
+                    with live updates over WebSocket.
                   </p>
                 </div>
               </div>
@@ -81,10 +81,10 @@ export const AboutSection = () => {
                 </div>
 
                 <div className="text-left">
-                  <h4 className="font-semibold text-lg">Team Collaboration</h4>
+                  <h4 className="font-semibold text-lg">Testing & Teamwork</h4>
                   <p className="text-muted-foreground">
-                    Working with cross-functional teams using Git workflows and
-                    strong time management.
+                    Shipping through reviewed pull requests, backed by Jest
+                    tests and checks on desktop and mobile.
                   </p>
                 </div>
               </div>

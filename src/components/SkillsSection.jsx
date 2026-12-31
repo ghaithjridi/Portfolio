@@ -10,14 +10,21 @@ const skills = [
   { name: "HTML5", category: "frontend" },
   { name: "CSS3", category: "frontend" },
   { name: "Vite", category: "frontend" },
+  { name: "Tailwind CSS", category: "frontend" },
+  { name: "Zustand", category: "frontend" },
   { name: "Bootstrap", category: "frontend" },
 
   // Backend
   { name: "NestJS", category: "backend" },
   { name: "Node.js", category: "backend" },
   { name: "Express", category: "backend" },
+  { name: "Python", category: "backend" },
+  { name: "Flask", category: "backend" },
   { name: "REST APIs", category: "backend" },
+  { name: "WebSocket", category: "backend" },
   { name: "JWT Authentication", category: "backend" },
+  { name: "Claude API", category: "backend" },
+  { name: "OpenAI API", category: "backend" },
 
   // Databases
   { name: "MongoDB", category: "databases" },
@@ -25,10 +32,9 @@ const skills = [
 
   // Tools
   { name: "Git", category: "tools" },
-  { name: "VS Code", category: "tools" },
-  { name: "Trello", category: "tools" },
-  { name: "Canva", category: "tools" },
-  { name: "Iberis", category: "tools" },
+  { name: "Docker", category: "tools" },
+  { name: "Jest", category: "tools" },
+  { name: "Playwright", category: "tools" },
 ];
 
 const categories = ["all", "frontend", "backend", "databases", "tools"];
@@ -49,7 +55,7 @@ export const SkillsSection = () => {
 
         <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
           The stack I build with day to day — from React interfaces through to
-          NestJS services and the databases behind them.
+          NestJS and Python services, AI models, and the databases behind them.
         </p>
 
         <div

@@ -1,18 +1,46 @@
-import { ArrowRight, Github, LayoutTemplate, Trophy } from "lucide-react";
+import {
+  ArrowRight,
+  Github,
+  LayoutTemplate,
+  Search,
+  ShoppingCart,
+  Trophy,
+} from "lucide-react";
 
+// Leave out `githubUrl` when the code is not public; the card then shows `note`.
 const projects = [
   {
     id: 1,
+    title: "BLDRX",
+    description:
+      "An AI sales funnel builder for e-commerce. I expanded its template library with 50 page templates and 8 full funnels, and built the feature that shows a store's real reviews on generated pages.",
+    Icon: ShoppingCart,
+    gradient: "from-orange-500 to-rose-600",
+    tags: ["TypeScript", "NestJS", "MongoDB", "Claude API", "Jest"],
+    note: "Company project, private code",
+  },
+  {
+    id: 2,
+    title: "Pluma",
+    description:
+      "An AI SEO and content platform. I built rank tracking, site audit, AI visibility tracking, a text humanizer, and a team calendar across the React, NestJS, and Python services.",
+    Icon: Search,
+    gradient: "from-sky-500 to-indigo-600",
+    tags: ["React", "TypeScript", "NestJS", "Python", "Socket.IO"],
+    note: "Company project, private code",
+  },
+  {
+    id: 3,
     title: "Football Academy Platform",
     description:
       "A team-built platform that helps football players evaluate their selection potential through online tests. Frontend built with HTML, CSS, JavaScript, and Bootstrap; backend logic implemented with Python and Flask.",
     Icon: Trophy,
     gradient: "from-emerald-500 to-teal-600",
     tags: ["Python", "Flask", "Bootstrap", "JavaScript", "CSS"],
-    githubUrl: "https://github.com/ghaithjridi/football-academy-platform",
+    note: "Team project",
   },
   {
-    id: 2,
+    id: 4,
     title: "Developer Portfolio",
     description:
       "This site. A responsive single-page portfolio with light and dark themes, built on React 18 and Vite, styled with Tailwind CSS v4, using Radix UI primitives and covered by a Vitest test setup.",
@@ -37,7 +65,7 @@ export const ProjectsSection = () => {
           crafted with attention to detail, performance, and user experience.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, key) => (
             <div
               key={key}
@@ -67,15 +95,21 @@ export const ProjectsSection = () => {
                 </p>
                 <div className="flex justify-between items-center">
                   <div className="flex space-x-3">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} on GitHub`}
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <Github size={20} />
-                    </a>
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} on GitHub`}
+                        className="text-foreground/80 hover:text-primary transition-colors duration-300"
+                      >
+                        <Github size={20} />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">
+                        {project.note}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

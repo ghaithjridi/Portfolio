@@ -32,8 +32,8 @@ export const HeroSection = () => {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto opacity-0 animate-fade-in-delay-3">
-            Full Stack Web Developer building scalable apps with React, NestJS,
-            Node.js & MongoDB.
+            Full Stack Developer building AI-powered SaaS products with React,
+            NestJS, TypeScript & Python.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center opacity-0 animate-fade-in-delay-4">

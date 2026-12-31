@@ -10,7 +10,7 @@ export const ExperienceSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Experience */}
-          <div className="space-y-8">
+          <div className="space-y-8 text-left">
             <h3 className="text-2xl font-semibold flex items-center gap-2">
               <Briefcase className="text-primary" /> Professional Experience
             </h3>
@@ -19,13 +19,25 @@ export const ExperienceSection = () => {
               <div className="relative">
                 <span className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-background bg-primary" />
                 <h4 className="text-xl font-bold">Full Stack Developer</h4>
-                <p className="text-primary font-medium">MartechLab — Tunisia</p>
+                <p className="text-primary font-medium">MartechLabs — Tunisia</p>
                 <p className="text-sm text-muted-foreground mb-2">June 2025 - Present</p>
+                <h5 className="font-semibold text-sm mt-3 mb-1">
+                  BLDRX: AI sales funnel builder (November 2026 - Present)
+                </h5>
                 <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1">
-                  <li>Developed and maintained full-stack web applications using React, NestJS, and MongoDB.</li>
-                  <li>Built secure RESTful APIs with JWT-based authentication and role-based access control.</li>
-                  <li>Implemented reusable frontend components and form validation to improve UX and maintainability.</li>
-                  <li>Collaborated with cross-functional teams using Git-based workflows and modular architecture.</li>
+                  <li>Added 50 production page templates that AI adapts to any product.</li>
+                  <li>Built 8 complete sales funnels, including 4 interactive quiz funnels.</li>
+                  <li>Developed a feature that shows a store's real customer reviews on AI-generated pages and removes invented testimonials.</li>
+                  <li>Delivered 38 merged pull requests in about six weeks, backed by 40+ Jest test files.</li>
+                </ul>
+                <h5 className="font-semibold text-sm mt-4 mb-1">
+                  Pluma: AI SEO and content platform (June 2025 - November 2026)
+                </h5>
+                <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1">
+                  <li>Built rank tracking (Google and YouTube) and site audit features across NestJS and React.</li>
+                  <li>Developed a tracker that measures how brands appear in AI answers, with live updates over WebSocket.</li>
+                  <li>Created a text humanizer powered by large language models.</li>
+                  <li>Built a team calendar and task manager with comments, mentions, and notifications.</li>
                 </ul>
               </div>
 
@@ -44,7 +56,7 @@ export const ExperienceSection = () => {
           </div>
 
           {/* Education */}
-          <div className="space-y-8">
+          <div className="space-y-8 text-left">
             <h3 className="text-2xl font-semibold flex items-center gap-2">
               <GraduationCap className="text-primary" /> Education & Certificates
             </h3>

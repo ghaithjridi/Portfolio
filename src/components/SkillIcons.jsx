@@ -3,7 +3,7 @@
  * and they scale cleanly at any size.
  *
  * Brand marks use their official colors so they read at a glance. Skills with
- * no brand mark (REST APIs, JWT, Iberis) use drawn glyphs in `currentColor`,
+ * no brand mark (REST APIs, WebSocket, JWT) use drawn glyphs in `currentColor`,
  * so they follow the theme's primary color instead of being hardcoded.
  */
 
@@ -168,40 +168,94 @@ export const SKILL_ICONS = {
     </svg>
   ),
 
-  "VS Code": (props) => (
+  "Tailwind CSS": (props) => (
     <svg {...base} {...props}>
       <path
-        d="M18.4 2.1 22 3.9v16.2l-3.6 1.8-10.6-8.6-4.3 3.3L2 16V8l1.5-.7 4.3 3.3L18.4 2.1z"
-        fill="#007ACC"
+        d="M2 11c1.3-4 3.5-5.5 6.5-4.6 3 .9 4 4.1 7.5 4.1 2.4 0 4.3-1.2 6-3.5-1.3 4-3.5 5.5-6.5 4.6-3-.9-4-4.1-7.5-4.1C5.6 7.5 3.7 8.7 2 11zM2 17c1.3-4 3.5-5.5 6.5-4.6 3 .9 4 4.1 7.5 4.1 2.4 0 4.3-1.2 6-3.5-1.3 4-3.5 5.5-6.5 4.6-3-.9-4-4.1-7.5-4.1-2.4 0-4.3 1.2-6 3.5z"
+        fill="#38BDF8"
       />
-      <path d="M18.4 7.4v9.2L12.2 12l6.2-4.6z" fill="#0E639C" />
     </svg>
   ),
 
-  Trello: (props) => (
+  Zustand: (props) => (
     <svg {...base} {...props}>
-      <rect x="2" y="2" width="20" height="20" rx="4" fill="#0079BF" />
-      <rect x="5.2" y="5.2" width="6" height="12" rx="1.3" fill="#FFFFFF" />
-      <rect x="12.8" y="5.2" width="6" height="7.4" rx="1.3" fill="#FFFFFF" />
-    </svg>
-  ),
-
-  Canva: (props) => (
-    <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="10" fill="#00C4CC" />
-      <text {...label} x="12" y="16.8" fontSize="13" fill="#FFFFFF">
-        C
+      <rect width="24" height="24" rx="5" fill="#6B4A2F" />
+      <text {...label} x="12" y="17.5" fontSize="13" fill="#FFFFFF">
+        Z
       </text>
     </svg>
   ),
 
-  Iberis: (props) => (
+  Python: (props) => (
+    <svg {...base} {...props}>
+      <rect width="24" height="24" rx="5" fill="#3776AB" />
+      <text {...label} x="12" y="16" fontSize="11" fill="#FFD43B">
+        Py
+      </text>
+    </svg>
+  ),
+
+  Flask: (props) => (
+    <svg {...base} {...props}>
+      <rect width="24" height="24" rx="5" fill="#EDEEF0" />
+      <text {...label} x="12" y="16" fontSize="11" fill="#15161A">
+        Fl
+      </text>
+    </svg>
+  ),
+
+  WebSocket: (props) => (
     <svg {...base} {...props}>
       <g {...stroke}>
-        <path d="M6 2.8h8l4 4v14.4H6z" />
-        <path d="M14 2.8v4h4" />
-        <path d="M9 12h6M9 15.6h6" />
+        <path d="M3 8.5h17M16 4.5l4 4-4 4M21 15.5H4M8 11.5l-4 4 4 4" />
       </g>
+    </svg>
+  ),
+
+  "Claude API": (props) => (
+    <svg {...base} {...props}>
+      <path
+        d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"
+        stroke="#D97757"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
+
+  "OpenAI API": (props) => (
+    <svg {...base} {...props}>
+      <rect width="24" height="24" rx="5" fill="#10A37F" />
+      <text {...label} x="12" y="16" fontSize="11" fill="#FFFFFF">
+        AI
+      </text>
+    </svg>
+  ),
+
+  Docker: (props) => (
+    <svg {...base} {...props}>
+      <rect width="24" height="24" rx="5" fill="#2496ED" />
+      <text {...label} x="12" y="17.5" fontSize="13" fill="#FFFFFF">
+        D
+      </text>
+    </svg>
+  ),
+
+  Jest: (props) => (
+    <svg {...base} {...props}>
+      <rect width="24" height="24" rx="5" fill="#C21325" />
+      <text {...label} x="12" y="17.5" fontSize="13" fill="#FFFFFF">
+        J
+      </text>
+    </svg>
+  ),
+
+  Playwright: (props) => (
+    <svg {...base} {...props}>
+      <rect width="24" height="24" rx="5" fill="#2EAD33" />
+      <text {...label} x="12" y="16" fontSize="10" fill="#FFFFFF">
+        Pw
+      </text>
     </svg>
   ),
 };
